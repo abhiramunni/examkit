@@ -60,3 +60,6 @@ check your own syllabus for what is actually asked.
 
 MIT — see `LICENSE`.
 ## Marks targetSet a realistic marks target first, then plan each module against it.
+
+
+Accessibility: focus visible.
