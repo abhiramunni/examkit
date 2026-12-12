@@ -69,3 +69,6 @@ Formula wall: flip a card only after saying it out loud.
 
 Stats strip: target, modules and drill score at a glance.
 
+
+Revision plan: base, gaps, then exam shape.
+
