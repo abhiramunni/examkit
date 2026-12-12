@@ -14,3 +14,5 @@ notes: formula wall cards grouped by topic
 drill: scored per topic
 mobile: layout checked on small screens
 
+coach: onboarding can be dismissed
+
