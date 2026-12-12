@@ -1,0 +1,10 @@
+ExamKit — file manifest
+index.html          the whole app (single file)
+examkit-hero.webp   hero photo (AI-generated)
+examkit-flatlay.webp flashcard flat-lay photo (AI-generated)
+favicon.svg         favicon
+README.md           project readme
+LICENSE             MIT
+.nojekyll           GitHub Pages: serve files as-is
+robots.txt          allow all crawlers
+qa-test.js          headless jsdom QA (57 assertions)
