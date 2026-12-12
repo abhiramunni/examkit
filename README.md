@@ -72,3 +72,6 @@ Stats strip: target, modules and drill score at a glance.
 
 Revision plan: base, gaps, then exam shape.
 
+
+Final polish: ready for exam week.
+
