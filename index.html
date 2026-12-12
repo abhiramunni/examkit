@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamKit — Revise Smarter, Hit Your Marks Target</title>
+<meta name="description" content="Formula flashcards, a marks-target planner, timed drills and a 3-day revision plan. No signup — everything stays in your browser.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf3e7;--paper2:#f3e7d3;--ink:#2b1a12;--mut:#7a5c48;--bronze:#b07a2e;--amber:#e8a33d;--terra:#c2542f;--card:#fffaf0;--line:#e5d3b8;--good:#7a7a2e;--dark:#241109}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,serif;margin:0}.mono{font-family:"JetBrains Mono",monospace}
+#intro{position:fixed;inset:0;background:var(--dark);color:#faf3e7;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s;cursor:pointer}
+#intro.gone{opacity:0;pointer-events:none}.intro-logo{font-size:64px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.intro-title{font-family:Fraunces,serif;font-size:clamp(38px,8vw,72px);font-weight:800}.intro-title span{display:inline-block;animation:rise .7s both}
+@keyframes rise{from{transform:translateY(26px);opacity:0}}
+.intro-sub{color:#e8c9a0;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.intro-bar{width:220px;height:5px;background:#4a2c18;border-radius:9px;overflow:hidden}.intro-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));animation:fill 2.4s linear both}
+@keyframes fill{from{width:0}to{width:100%}}
+.layout{display:grid;grid-template-columns:210px 1fr;max-width:1280px;margin:auto}
+rail{position:sticky;top:0;height:100vh;padding:28px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#fff8ec,var(--paper2))}
+.brand{font-family:Fraunces,serif;font-size:30px;font-weight:800}.brand b{color:var(--terra)}
+.tag{color:var(--mut);font-size:13px;margin:2px 0 20px;line-height:1.5}
+rail a{color:var(--ink);text-decoration:none;font-weight:600;padding:11px 13px;border-radius:12px}rail a:hover{background:#fff;box-shadow:0 4px 16px #b07a2e22}
+rail .foot{margin-top:auto;font-size:12px;color:var(--mut);line-height:1.6}
+main{padding:0 28px 70px;min-width:0}
+.hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden;margin:0 -28px 26px;min-height:340px;display:flex;align-items:flex-end;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#241109e8,#24110933 60%)}
+.hero-in{position:relative;z-index:2;padding:34px}.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.02;max-width:640px}
+.hero p{max-width:560px;line-height:1.6;color:#f7e6cf}.pill{display:inline-block;background:var(--amber);color:var(--dark);font-weight:800;font-size:12px;letter-spacing:.12em;padding:6px 12px;border-radius:99px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px #7a4a1e14}
+.stat b{font-family:Fraunces,serif;font-size:34px;display:block}.stat span{color:var(--mut);font-size:13px}
+section{margin:38px 0}section>h2{font-size:34px}section>.sub{color:var(--mut);line-height:1.6;max-width:680px}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}input[type=range]{width:100%;accent-color:var(--terra)}
+.big{font-family:Fraunces,serif;font-size:52px}.bar{height:16px;background:var(--paper2);border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px;transition:width .6s}
+.modrow{display:grid;grid-template-columns:1fr 90px 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.modrow input{width:90px;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+button{font:inherit;font-weight:800;border:0;border-radius:13px;padding:12px 18px;background:var(--ink);color:#fff;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);background:var(--terra)}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}button.ghost:hover{border-color:var(--terra)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:9px 15px;border-radius:99px}.chip.on{background:var(--ink);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fcard{perspective:900px;height:215px;cursor:pointer}.fin{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}.fcard.flip .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column}
+.front{background:linear-gradient(150deg,#fffaf0,#f6e3c2)}.back{background:var(--dark);color:#faf3e7;transform:rotateY(180deg)}
+.face small{letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:800;font-size:11px}
+.face h3{font-size:23px;margin:10px 0}.formula{font-family:"JetBrains Mono",monospace;font-size:17px;line-height:1.55;color:var(--amber);margin:auto 0}
+.hint{color:var(--mut);font-size:13px;line-height:1.5}.back .hint{color:#e8c9a0}
+.know{margin-top:12px;padding:9px 13px;font-size:13px}.know.done{background:var(--good)}
+.qopt{display:block;width:100%;text-align:left;margin:9px 0;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.qopt.right{background:#eef0d8;border-color:var(--good)}.qopt.wrong{background:#fbe3d8;border-color:var(--terra)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.plan ul{list-style:none;padding:0;margin:12px 0}.plan li{padding:9px 0;border-bottom:1px dashed var(--line)}
+.plan label{display:flex;gap:10px;font-weight:500;margin:0;cursor:pointer}.plan input{width:19px;height:19px;accent-color:var(--terra)}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guides p{color:var(--mut);line-height:1.6;font-size:14px}
+.band{border-radius:24px;overflow:hidden;position:relative;min-height:230px;display:flex;align-items:flex-end;color:#fff}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#241109e6,transparent 65%)}
+.band div{position:relative;z-index:2;padding:26px}.band h2{font-size:32px}
+#coach{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--dark);color:#faf3e7;padding:18px 20px;border-radius:18px;z-index:50;max-width:92vw;width:460px;box-shadow:0 20px 50px #0006}
+#coach p{line-height:1.55;margin:6px 0 14px}#toast{position:fixed;top:18px;right:18px;background:var(--ink);color:#fff;padding:13px 17px;border-radius:13px;z-index:60;opacity:0;transition:.3s;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--mut);line-height:1.6}
+@media(max-width:900px){.layout{grid-template-columns:1fr}rail{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}rail .foot{display:none}.wall,.plan,.guides{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:0 16px 60px}.hero{margin:0 -16px 20px}}
+@media(max-width:560px){.wall,.plan,.guides{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div class="intro-logo">✎</div><div class="intro-title" id="introTitle"></div><div class="intro-sub">Revise smarter · Hit your target</div><div class="intro-bar"><i></i></div><div class="intro-sub">Tap to skip</div></div>
+<div id="toast"></div>
+<div class="layout">
+<rail><div class="brand">Exam<b>Kit</b></div><p class="tag">Formula flashcards, a marks target you can actually reach, and drills scored like the real paper.</p>
+<a href="#target">◎ Marks target</a><a href="#wall">▦ Formula wall</a><a href="#drill">⏱ Timed drill</a><a href="#plan">☑ 3-day plan</a><a href="#guides">✦ Exam guides</a>
+<div class="foot">No signup. Nothing leaves this browser — your progress lives in localStorage on this device only.</div></rail>
+<main>
+<header class="hero"><img src="examkit-hero.webp" alt="A revision desk in warm morning light" onerror="this.style.display='none'">
+<div class="hero-in"><span class="pill">For the final 72 hours</span><h1>You don't need to know everything. You need enough marks.</h1>
+<p>Pick your target, see which modules can realistically get you there, flip the formulas until they stick, then prove it in a drill scored question by question.</p></div></header>
+
+<div class="stats" id="statStrip"></div>
+
+<section id="target"><h2>Your marks target</h2><p class="sub">Set the marks you must score. Then honestly enter what each module could give you if you revise it well. ExamKit adds it up and tells you plainly whether the plan reaches your target.</p>
+<div class="split"><div class="card">
+<label for="targetRange">Marks I need to score: <span id="targetVal" class="mono"></span></label>
+<input type="range" id="targetRange" min="10" max="100" step="1">
+<div class="big"><span id="securedTotal">0</span><span style="font-size:24px;color:var(--mut)"> marks planned</span></div>
+<div class="bar"><i id="targetBar"></i></div><p id="targetVerdict" class="muted"></p>
+<div class="row"><button id="copyBtn">Copy my plan</button><button class="ghost" id="resetBtn">Start over</button></div>
+</div><div class="card"><h3>What each module can give you</h3><p class="muted">Be honest, not hopeful. A module you have barely touched is worth fewer marks than one you can already solve.</p><div id="modRows"></div></div></div></section>
+
+<section id="wall"><h2>The formula wall</h2><p class="sub">Tap a card to flip it and see the formula. When you can say it before flipping, mark it <b>I know this</b>. Filter by module to focus on your weakest wall.</p>
+<div class="chips" id="filterChips"></div><p class="muted" id="wallSummary"></p><div class="wall" id="wallGrid"></div></section>
+
+<div class="band"><img src="examkit-flatlay.webp" alt="Revision flashcards on a desk" onerror="this.style.display='none'"><div><h2>Recall beats re-reading.</h2><p>Closing the book and pulling a formula from memory builds a stronger trace than reading it five times. That is the whole idea of the wall above.</p></div></div>
+
+<section id="drill"><h2>Timed drill — scored like a paper</h2><p class="sub">Ten short questions, 3 marks each, 30 marks in total. Every correct answer adds its marks to your score, so you can watch yourself climb toward your target.</p>
+<div class="card" id="drillCard"></div></section>
+
+<section id="plan"><h2>The 3-day plan</h2><p class="sub">A calm shape for the final three days. Tick things off as you finish them — small ticks, real progress.</p>
+<div class="plan" id="planGrid"></div><p class="muted" id="planSummary"></p></section>
+
+<section id="guides"><h2>Exam guides, in plain words</h2><p class="sub">Six short guides students usually learn the hard way.</p><div class="guides" id="guideGrid"></div></section>
+
+<footer class="muted" style="margin-top:44px;border-top:1px solid var(--line);padding-top:20px">ExamKit is a revision helper, not a guarantee — marks still come from the work. Formulas are standard engineering-mathematics results; always check your syllabus for what is actually asked. <button class="ghost" id="eraseBtn" style="margin-left:8px">Erase my data</button></footer>
+</main></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MODULES=["Linear Algebra","Calculus","Differential Equations","Laplace","Vector Calculus"];
+const CARDS=[
+["Linear Algebra","Rank of a matrix","Rank = number of non-zero rows in row-echelon form","Reduce first, then count. Rank can never exceed min(rows, columns)."],
+["Linear Algebra","Eigenvalues","|A − λI| = 0","Solve the characteristic equation; each root λ is an eigenvalue."],
+["Linear Algebra","Cayley–Hamilton","Every matrix satisfies its own characteristic equation: p(A) = 0","Use it to find A⁻¹ and high powers of A without brute force."],
+["Linear Algebra","Consistency of AX = B","Consistent iff rank(A) = rank([A|B])","Equal ranks: solutions exist. Rank = unknowns: exactly one."],
+["Linear Algebra","Diagonalisation","A = PDP⁻¹, D = diag(λ₁, λ₂, …)","Needs enough independent eigenvectors — one per eigenvalue."],
+["Calculus","Chain rule","d/dx f(g(x)) = f′(g(x)) · g′(x)","Outside derivative first, then multiply by the inside derivative."],
+["Calculus","Taylor series","f(x) = f(a) + f′(a)(x−a) + f″(a)(x−a)²/2! + …","Maclaurin is the special case a = 0. Watch the factorials."],
+["Calculus","Maxima & minima","f′(x)=0, then f″(x)<0 max, f″(x)>0 min","Critical points first; the second derivative decides the shape."],
+["Calculus","Partial derivatives","∂/∂x treats y as constant (and vice versa)","Euler's theorem: x·fₓ + y·f_y = n·f for homogeneous degree n."],
+["Calculus","Jacobian","J = ∂(u,v)/∂(x,y) = |uₓ u_y; vₓ v_y|","Zero Jacobian signals a functional dependence between u and v."],
+["Differential Equations","Linear ODE","dy/dx + P(x)y = Q(x),  I.F. = e^∫P dx","Multiply through by the integrating factor, then integrate."],
+["Differential Equations","Exact equation","M dx + N dy = 0 exact iff ∂M/∂y = ∂N/∂x","Check exactness before anything else — it saves whole pages."],
+["Differential Equations","Bernoulli equation","dy/dx + Py = Qyⁿ → divide by yⁿ, set v = y¹⁻ⁿ","The substitution turns it into a plain linear equation."],
+["Differential Equations","Complementary function","Auxiliary equation from D: e.g. m² + am + b = 0","Real roots: c₁e^{m₁x}+c₂e^{m₂x}. Complex: e^{αx}(c₁cos βx + c₂sin βx)."],
+["Differential Equations","Particular integral","P.I. = 1/f(D) · Q(x); for e^{ax}, replace D by a","If f(a)=0 it is the resonant case — multiply by x and retry."],
+["Laplace","Standard transforms","L{1}=1/s · L{e^{at}}=1/(s−a) · L{sin at}=a/(s²+a²)","L{cos at}=s/(s²+a²). These four cover most exam questions."],
+["Laplace","First shifting","L{e^{at} f(t)} = F(s−a)","An exponential outside just shifts s. Simple and very mark-rich."],
+["Laplace","Derivative rule","L{f′(t)} = sF(s) − f(0)","This is what turns an ODE into algebra. Note the initial value."],
+["Laplace","Convolution","L⁻¹{F(s)G(s)} = ∫₀ᵗ f(u) g(t−u) du","Product in s-space means convolution in t-space."],
+["Laplace","Unit step","L{u(t−a)} = e^{−as}/s","A delay of a in time becomes the factor e^{−as} in s."],
+["Vector Calculus","Gradient","grad φ = φₓ i + φ_y j + φ_z k","Points in the direction of fastest increase of φ."],
+["Vector Calculus","Divergence & curl","div F = F₁ₓ+F₂_y+F₃_z · curl F = ∇×F","Divergence: source strength. Curl: rotation. Zero curl = irrotational."],
+["Vector Calculus","Gauss divergence theorem","∭ div F dV = ∯ F·n dS","Volume integral of divergence equals flux through the surface."],
+["Vector Calculus","Stokes' theorem","∮ F·dr = ∬ (curl F)·n dS","Line integral around a curve equals flux of curl through it."]
+];
+const QUIZ=[
+["If A is 3×3 with rank 3, the system AX = B has…",["No solution","Exactly one solution","Infinitely many","Cannot say"],1,"Rank equals the number of unknowns, so the solution is unique."],
+["d/dx of sin(x²) is…",["cos(x²)","2x·cos(x²)","2x·sin(x²)","−cos(x²)"],1,"Chain rule: outer cos, times inner derivative 2x."],
+["L{e^{3t}} equals…",["1/(s+3)","1/(s−3)","3/(s−3)","s/(s−3)"],1,"L{e^{at}} = 1/(s−a) with a = 3."],
+["The equation (2xy)dx + (x²)dy = 0 is…",["Exact","Not exact","Bernoulli","Homogeneous only"],0,"∂M/∂y = 2x and ∂N/∂x = 2x — equal, so exact."],
+["Eigenvalues of a diagonal matrix are…",["Its row sums","Its diagonal entries","Always zero","Its determinant"],1,"For a diagonal matrix, |A−λI| factorises along the diagonal."],
+["If f′(a)=0 and f″(a)>0, then at x=a there is a…",["Maximum","Minimum","Inflection","Discontinuity"],1,"Positive second derivative means the curve bends upward — a minimum."],
+["Integrating factor of dy/dx + (1/x)y = x is…",["x","1/x","eˣ","ln x"],0,"I.F. = e^{∫(1/x)dx} = e^{ln x} = x."],
+["div of F = x i + y j + z k is…",["0","1","3","x+y+z"],2,"1+1+1 = 3 — a steady source everywhere."],
+["Maclaurin series of eˣ starts…",["1 + x + x²/2! + x³/3! + …","1 − x + x²/2! − …","x − x³/3! + …","1 + x²/2! + …"],0,"Every derivative of eˣ at 0 is 1."],
+["L{sin 2t} equals…",["2/(s²+4)","s/(s²+4)","1/(s²+4)","2/(s²−4)"],0,"L{sin at} = a/(s²+a²) with a = 2."]];
+const PLAN=[["Day 1 — Build the base",["Revise your two strongest modules first","Flip every formula card once","Solve 5 previous-year questions, untimed","Write a one-page formula sheet from memory"]],
+["Day 2 — Fill the gaps",["Attack the weakest module on your wall","Redo every card you could not recall","One timed drill, scored honestly","Mark schemes: note where marks were lost"]],
+["Day 3 — Exam shape",["One full mock under exam timing","Only flashcards and the formula sheet after","Pack hall ticket, pens and calculator","Stop by evening — sleep is revision too"]]];
+const GUIDES=[["Marks are a budget","You do not need every question. Decide in advance which modules will pay for your target, and protect those marks first."],
+["Part A is free marks","Short questions reward formulas you can recall instantly. Ten minutes of flashcards a day beats an hour of re-reading."],
+["Write the formula first","Even if the arithmetic slips, a correct formula and method earn step marks. A blank page earns nothing, ever."],
+["The 2-minute rule","Stuck for two minutes? Circle the question, move on, come back with fresh eyes. One hard question must not eat three easy ones."],
+["Previous papers repeat","Examiners recycle patterns. The last three papers tell you which topics are worth the most marks per hour of revision."],
+["Sleep is a study tool","Memory consolidates overnight. An all-nighter trades tomorrow's recall for tonight's panic — a bad exchange rate."]];
+const KEY="examkit-v1";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S){S={target:40,mods:{"Linear Algebra":14,"Calculus":7,"Differential Equations":0,"Laplace":0,"Vector Calculus":0},known:{0:1,1:1,5:1,10:1,15:1,20:1},plan:{0:1,1:1,4:1},best:null,drills:0,seen:false,samples:true};save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,2600)}
+/* intro */
+$("#introTitle").innerHTML="ExamKit".split("").map((c,i)=>'<span style="animation-delay:'+(i*0.08)+'s">'+c+"</span>").join("");
+const intro=$("#intro");function hideIntro(){intro.classList.add("gone");setTimeout(()=>intro.remove(),700)}
+intro.addEventListener("click",hideIntro);setTimeout(hideIntro,S.seen?1400:3200);
+/* stats */
+function knownCount(){return Object.keys(S.known).filter(k=>S.known[k]).length}
+function planDone(){return Object.keys(S.plan).filter(k=>S.plan[k]).length}
+function planned(){return MODULES.reduce((a,m)=>a+(+S.mods[m]||0),0)}
+function renderStats(){
+ const items=[[knownCount()+" / "+CARDS.length,"formulas you know"],[planned()+" / "+S.target,"planned marks vs target"],[S.best===null?"—":S.best+" / 30","best drill score"],[planDone()+" / 12","3-day plan ticks"]];
+ $("#statStrip").innerHTML=items.map(i=>'<div class="stat"><b>'+i[0]+"</b><span>"+i[1]+"</span></div>").join("");
+}
+/* target */
+function renderTarget(){
+ $("#targetRange").value=S.target;$("#targetVal").textContent=S.target+" marks";
+ const p=planned();$("#securedTotal").textContent=p;
+ $("#targetBar").style.width=Math.min(100,Math.round(p/S.target*100))+"%";
+ const v=$("#targetVerdict");
+ if(p>=S.target)v.textContent="Your plan reaches "+p+" marks — "+(p-S.target)+" above your target of "+S.target+". That buffer is your safety margin for a bad question. Now make each module real on the formula wall.";
+ else v.textContent="You are "+(S.target-p)+" marks short of your target. Add marks from the module you can most realistically improve — or lower the target to something honest. A reachable target you hit beats a fantasy you miss.";
+ $("#modRows").innerHTML=MODULES.map(m=>'<div class="modrow"><span>'+esc(m)+'</span><input type="number" min="0" max="60" data-mod="'+esc(m)+'" value="'+(+S.mods[m]||0)+'" aria-label="Marks from '+esc(m)+'"><span class="muted">marks</span></div>').join("");
+ $$("#modRows input").forEach(inp=>inp.addEventListener("input",()=>{S.mods[inp.dataset.mod]=Math.max(0,Math.min(60,+inp.value||0));save();renderTarget();renderStats()}));
+}
+$("#targetRange").addEventListener("input",e=>{S.target=+e.target.value;save();renderTarget();renderStats()});
+$("#copyBtn").addEventListener("click",()=>{
+ const txt="My ExamKit plan — target "+S.target+" marks, planned "+planned()+"\n"+MODULES.map(m=>m+": "+(+S.mods[m]||0)+" marks").join("\n")+"\nFormulas known: "+knownCount()+"/"+CARDS.length+(S.best===null?"":"\nBest drill: "+S.best+"/30");
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast("Plan copied — paste it anywhere."),()=>toast("Copy was blocked by the browser."));
+ else toast("Copy is not available in this browser.");
+});
+let resetArm=false;
+$("#resetBtn").addEventListener("click",e=>{if(!resetArm){resetArm=true;e.target.textContent="Tap again to reset";setTimeout(()=>{resetArm=false;e.target.textContent="Start over"},3000);return}
+ S.target=40;S.mods={"Linear Algebra":0,"Calculus":0,"Differential Equations":0,"Laplace":0,"Vector Calculus":0};save();renderTarget();renderStats();toast("Target reset. Build an honest plan.")});
+/* wall */
+let filter="All";
+function renderChips(){
+ $("#filterChips").innerHTML=["All"].concat(MODULES).map(m=>'<button class="chip'+(m===filter?" on":"")+'" data-f="'+esc(m)+'">'+esc(m)+"</button>").join("");
+ $$("#filterChips .chip").forEach(c=>c.addEventListener("click",()=>{filter=c.dataset.f;renderChips();renderWall()}));
+}
+function renderWall(){
+ const list=CARDS.map((c,i)=>({c,i})).filter(x=>filter==="All"||x.c[0]===filter);
+ $("#wallSummary").textContent="Showing "+list.length+" cards. You know "+knownCount()+" of "+CARDS.length+" formulas ("+Math.round(knownCount()/CARDS.length*100)+"%).";
+ $("#wallGrid").innerHTML=list.map(x=>{const c=x.c,known=!!S.known[x.i];
+  return '<div class="fcard" data-i="'+x.i+'"><div class="fin"><div class="face front"><small>'+esc(c[0])+'</small><h3>'+esc(c[1])+'</h3><p class="hint">Say the formula out loud, then tap to check.</p><button class="know'+(known?" done":"")+'" data-know="'+x.i+'">'+(known?"Known — tap to undo":"I know this")+'</button></div><div class="face back"><small>'+esc(c[0])+'</small><div class="formula">'+esc(c[2])+'</div><p class="hint">'+esc(c[3])+"</p></div></div></div>"}).join("");
+ $$("#wallGrid .fcard").forEach(card=>card.addEventListener("click",e=>{
+   if(e.target.dataset&&e.target.dataset.know!==undefined){const i=e.target.dataset.know;S.known[i]=S.known[i]?0:1;save();renderWall();renderStats();return}
+   card.classList.toggle("flip");
+ }));
+}
+/* drill */
+let drill=null;
+function renderDrillHome(){
+ $("#drillCard").innerHTML='<h3>Ready when you are</h3><p class="muted">10 questions · 3 marks each · '+(S.best===null?"no score yet — set your first one.":"your best so far is "+S.best+" of 30.")+'</p><button id="startDrill">Start the drill</button>';
+ $("#startDrill").addEventListener("click",()=>{drill={i:0,score:0,answered:false};renderQ()});
+}
+function renderQ(){
+ const q=QUIZ[drill.i];
+ $("#drillCard").innerHTML='<p class="muted">Question '+(drill.i+1)+" of "+QUIZ.length+" · worth 3 marks · score so far <b>"+drill.score+" marks</b></p><h3 style='font-size:26px;margin:10px 0'>"+esc(q[0])+"</h3>"+
+  q[1].map((o,j)=>'<button class="qopt" data-j="'+j+'">'+esc(o)+"</button>").join("")+'<p class="muted" id="qWhy"></p>';
+ $$("#drillCard .qopt").forEach(b=>b.addEventListener("click",()=>{
+   if(drill.answered)return;drill.answered=true;const j=+b.dataset.j,right=j===q[2];
+   if(right)drill.score+=3;
+   $$("#drillCard .qopt").forEach((x,k)=>{if(k===q[2])x.classList.add("right");else if(k===j)x.classList.add("wrong");x.disabled=true});
+   $("#qWhy").innerHTML=(right?"<b>Correct — +3 marks.</b> ":"<b>Not quite — 0 marks.</b> ")+esc(q[3])+' <br><br><button id="nextQ">'+(drill.i===QUIZ.length-1?"See my score":"Next question")+"</button>";
+   $("#nextQ").addEventListener("click",()=>{drill.i++;drill.answered=false;if(drill.i>=QUIZ.length)finishDrill();else renderQ()});
+ }));
+}
+function finishDrill(){
+ S.drills++;if(S.best===null||drill.score>S.best)S.best=drill.score;save();renderStats();
+ const pct=Math.round(drill.score/30*100);
+ const verdict=drill.score>=24?"Exam-ready recall. Keep the wall warm and protect your sleep.":drill.score>=15?"A solid base — the wall will close the remaining gaps fastest.":"Every expert started here. Flip the wall module by module, then drill again.";
+ $("#drillCard").innerHTML='<p class="muted">Drill complete</p><div class="big">'+drill.score+' <span style="font-size:24px;color:var(--mut)">/ 30 marks ('+pct+'%)</span></div><p class="muted">'+verdict+" Best score saved: "+S.best+"/30.</p><div class='row'><button id='againDrill'>Drill again</button><a href='#wall'><button class='ghost'>Back to the formula wall</button></a></div>";
+ $("#againDrill").addEventListener("click",()=>{drill={i:0,score:0,answered:false};renderQ()});
+}
+/* plan + guides */
+function renderPlan(){
+ let idx=0;
+ $("#planGrid").innerHTML=PLAN.map(d=>'<div class="card"><h3>'+esc(d[0])+"</h3><ul>"+d[1].map(t=>{const i=idx++;return '<li><label><input type="checkbox" data-plan="'+i+'"'+(S.plan[i]?" checked":"")+">"+esc(t)+"</label></li>"}).join("")+"</ul></div>").join("");
+ $$("#planGrid input").forEach(cb=>cb.addEventListener("change",()=>{S.plan[cb.dataset.plan]=cb.checked?1:0;save();renderPlanSummary();renderStats()}));
+ renderPlanSummary();
+}
+function renderPlanSummary(){$("#planSummary").textContent=planDone()+" of 12 plan steps done ("+Math.round(planDone()/12*100)+"%). "+(planDone()===12?"Plan complete — you have done the work. Walk in calm.":"One tick at a time.")}
+$("#guideGrid").innerHTML=GUIDES.map(g=>'<div class="card"><h3>'+esc(g[0])+"</h3><p>"+esc(g[1])+"</p></div>").join("");
+let eraseArm=false;
+$("#eraseBtn").addEventListener("click",e=>{if(!eraseArm){eraseArm=true;e.target.textContent="Tap again to erase everything";setTimeout(()=>{eraseArm=false;e.target.textContent="Erase my data"},3000);return}
+ try{localStorage.removeItem(KEY)}catch(err){}location.reload()});
+renderStats();renderTarget();renderChips();renderWall();renderDrillHome();renderPlan();
+/* coach */
+if(!S.seen){
+ const steps=[["Welcome to ExamKit","Set your marks target first — everything else hangs off that number."],["Then the formula wall","Tap cards to flip them. Mark only the ones you can say before flipping."],["Prove it in the drill","Ten questions, 3 marks each. Watch your score climb toward your target."]];
+ let step=0;const box=document.createElement("div");box.id="coach";document.body.appendChild(box);
+ function show(){box.innerHTML="<b>"+steps[step][0]+"</b><p>"+steps[step][1]+"</p><div class='row'><button id='coachNext'>"+(step===2?"Start revising":"Next")+"</button><button class='ghost' id='coachSkip'>Skip tour</button></div>";
+  $("#coachNext").addEventListener("click",()=>{step++;if(step>2)done();else show()});
+  $("#coachSkip").addEventListener("click",done);}
+ function done(){S.seen=true;save();box.remove()}
+ show();
+}
+</script></body></html>
