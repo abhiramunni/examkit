@@ -16,3 +16,5 @@ mobile: layout checked on small screens
 
 coach: onboarding can be dismissed
 
+intro: cinematic letters, tap to skip
+
