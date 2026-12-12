@@ -63,3 +63,6 @@ MIT — see `LICENSE`.
 
 
 Accessibility: focus visible.
+
+Formula wall: flip a card only after saying it out loud.
+
