@@ -8,3 +8,5 @@ LICENSE             MIT
 .nojekyll           GitHub Pages: serve files as-is
 robots.txt          allow all crawlers
 qa-test.js          headless jsdom QA (57 assertions)
+notes: formula wall cards grouped by topic
+
